@@ -1,36 +1,21 @@
-# ÖNB-API-IIIF Viewer
+# Articulus IIIF Viewer
 
-> A simple viewer for the Austrian National Library IIIF API, so I can learn
-> how to use IIIF.
+> A simple viewer for IIIF, rewritten from a previous learning project to be
+> more flexible and capable.
 
-I am currently trying to learn about IIIF (International Image Interoperability
-Framework; pronounced “Triple-Eye-Eff”) and thought it would be a fun project to
-make a little viewer for the [ÖNB-API-IIIF][onb-api-iiif], which is an IIIF API
-provided by the Austrian National Library.
+This is a rewrite of [onb-api-iiif-viewer], which was focused only on the
+[ÖNB-API-IIIF][onb-api-iiif] and not very flexible and adaptable to other IIIF
+APIs. While finishing that project, I got an idea how to make the interface
+easier to use and also how to make the code more adaptable to other media,
+not just books.
 
-This project MIGHT work for other IIIF APIs, from other institutions, but I am
-mainly focusing on the [ÖNB-API-IIIF][onb-api-iiif] for now.
-Also, it is very basic by design. This is just supposed to be a weekend project.
+While this project SHOULD work for any IIIF APIs, however I am still testing it
+mainly with the [ÖNB-API-IIIF][onb-api-iiif] for now. This will hopefully change
+within time, once I add some unit tests and discover more interesting IIIF APIs.
 
 > [!TIP]
 > #### Try it out over at:
-> ### https://onb-api-iiif-viewer.jonasgeiler.com
-
-## About [ÖNB-API-IIIF][onb-api-iiif]
-
-[ÖNB-API-IIIF][onb-api-iiif] is based on the project “Simple Access to Cultural
-Heritage Assets” (SACHA) a cooperation project between the Austrian National
-Library and the Austrian Centre for Digital Humanities (ACDH) of the Austrian
-Academy of Sciences. SACHA is part of Austria’s contribution to the European
-Research Infrastructure Consortium (ERIC) DARIAH. The aim of the project is to
-improve access to culturally relevant data, such as the digitized historical
-book collection of the Austrian National Library, for scientific use.
-
-See also:
-- https://www.onb.ac.at/forschung/forschungsaktivitaeten/sacha/
-- https://www.oeaw.ac.at/acdh/tools/sacha/
-
-*(Source: https://iiif.onb.ac.at/api/#_introduction)*
+> ### https://articulus.jonasgeiler.com
 
 ## Local development
 
@@ -60,6 +45,7 @@ To the best of my knowledge, no other AI has been used in the development
 process.\
 All code not mentioned here was written by myself using my wet thinking brain 🧠.
 
+[onb-api-iiif-viewer]: https://github.com/jonasgeiler/onb-api-iiif-viewer
 [onb-api-iiif]: https://iiif.onb.ac.at/api/
 [ChatGPT]: https://chatgpt.com/
 [language utils file]: ./src/utils/language.ts
