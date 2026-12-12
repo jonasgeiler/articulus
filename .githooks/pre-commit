@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail -x
+#####################################
+#           Git hook file           #
+# https://git-scm.com/docs/githooks #
+#####################################
+
+export PATH="node_modules/.bin:${PATH}"
+
+tsc &
+biome check --staged --no-errors-on-unmatched &
+
+# Parallel job handling
+set +x
+failed=0
+for pid in $(jobs -p); do
+  wait "${pid}" || ((failed++))
+done
+if ((failed > 0)); then
+  echo "${failed} job(s) failed."
+  exit 1
+fi

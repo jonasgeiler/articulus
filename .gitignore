@@ -4,7 +4,9 @@
 ######################################
 
 # Editor/IDE
-.idea/
+.idea/*
+!.idea/externalDependencies.xml
+!.idea/icon.svg
 .vscode/*
 !.vscode/extensions.json
 *.suo
@@ -12,6 +14,19 @@
 *.njsproj
 *.sln
 *.sw?
+
+# Temporary Files
+scratch.*
+scribble.*
+
+# Dependencies
+node_modules/
+.pnp/
+.yarn/
+.pnp.*
+package-lock.json
+yarn.lock
+bun.lockb?
 
 # Logs
 logs
@@ -22,8 +37,7 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-# Node.js
-node_modules/
+# Vite
 dist/
 dist-ssr/
 .env*.local
