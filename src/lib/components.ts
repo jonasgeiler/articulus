@@ -1,5 +1,18 @@
 import { setHTML } from "../utils/sanitize.ts";
 
+export class Spacer {
+	readonly #spaceEl: HTMLDivElement;
+
+	constructor(size: "small" | "medium" | "large") {
+		this.#spaceEl = document.createElement("div");
+		this.#spaceEl.classList.add(`${size}-space`);
+	}
+
+	public appendTo(parentEl: HTMLElement) {
+		parentEl.appendChild(this.#spaceEl);
+	}
+}
+
 export class Card {
 	protected readonly cardContainerEl: HTMLElement;
 	protected readonly cardEl: HTMLDetailsElement;
@@ -45,7 +58,7 @@ export class MetadataCard extends Card {
 		this.#metadataEl.appendChild(valueEl);
 	}
 
-	public addLink(label: string, link: string, info?: string) {
+	public addLink(label: string, link: string) {
 		const labelEl = document.createElement("dt");
 		labelEl.classList.add("medium-text", "bold", "tertiary-text");
 		setHTML(labelEl, label);
@@ -59,12 +72,6 @@ export class MetadataCard extends Card {
 		linkEl.href = link;
 		setHTML(linkEl, link);
 		linkContainerEl.appendChild(linkEl);
-
-		if (info) {
-			const infoEl = document.createElement("span");
-			setHTML(infoEl, ` (${info})`);
-			linkContainerEl.appendChild(infoEl);
-		}
 
 		this.#metadataEl.appendChild(linkContainerEl);
 	}

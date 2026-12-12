@@ -1,7 +1,7 @@
 import "beercss";
 import "./styles/custom.css";
 import { parse as parseSchema } from "valibot";
-import { MetadataCard } from "./lib/components.ts";
+import { MetadataCard, Spacer } from "./lib/components.ts";
 import { dataColumn } from "./lib/elements.ts";
 import { manifestUrl } from "./lib/manifest-url.ts";
 import { ManifestSchema } from "./lib/schemas.ts";
@@ -51,17 +51,22 @@ if (manifest.seeAlso) {
 	for (const seeAlso of Array.isArray(manifest.seeAlso)
 		? manifest.seeAlso
 		: [manifest.seeAlso]) {
-		const seeAlsoLabel =
+		let seeAlsoLabel =
 			typeof seeAlso === "string"
 				? "See also"
 				: seeAlso.label
 					? stringifyLanguageProperty(seeAlso.label)
 					: "See also";
 		const seeAlsoLink = typeof seeAlso === "string" ? seeAlso : seeAlso["@id"];
-		const seeAlsoInfo =
-			typeof seeAlso === "string" ? undefined : seeAlso.format;
 
-		linksCard.addLink(seeAlsoLabel, seeAlsoLink, seeAlsoInfo);
+		if (typeof seeAlso !== "string") {
+			seeAlsoLabel += ` (${seeAlso.format})`;
+		}
+
+		linksCard.addLink(seeAlsoLabel, seeAlsoLink);
 	}
 	linksCard.appendTo(dataColumn);
 }
+
+const dataSpacer = new Spacer("large");
+dataSpacer.appendTo(dataColumn);
