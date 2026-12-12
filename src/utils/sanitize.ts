@@ -46,6 +46,7 @@ if ("Sanitizer" in window) {
 
 /** Sets the DOM of given element to the sanitized and styled HTML string */
 export function setHTML(element: Element, html: string) {
+	// TODO: HTML escape non-whitelisted elements, not remove them. Then get rid of the special first word workaround here.
 	// @ts-expect-error For some reason there's no typing for the Sanitizer API.
 	element.setHTML(
 		// Quick fix for special first word formatting in some manifests.
