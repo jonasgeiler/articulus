@@ -1,0 +1,418 @@
+
+{
+	"@context": "http://iiif.io/api/presentation/2/context.json",
+	"@id": "https://example.org/iiif/manifest/test-manifest",
+	"@type": "sc:Manifest",
+
+	"label": "IIIF Viewer Feature Test Collection",
+	"description": "A comprehensive test manifest exercising IIIF Presentation API 2.1.1 features.",
+
+	"metadata": [
+		{
+			"label": "Creator",
+			"value": "IIIF Viewer Testing Laboratory"
+		},
+		{
+			"label": "Date",
+			"value": "2026"
+		},
+		{
+			"label": "Language",
+			"value": "English, German, French"
+		},
+		{
+			"label": "Collection",
+			"value": "Digital Manuscripts"
+		},
+		{
+			"label": "Identifier",
+			"value": "TEST-IIIF-001"
+		},
+		{
+			"label": "Subject",
+			"value": "Art, Manuscripts, Photography"
+		},
+		{
+			"label": "Multiline metadata",
+			"value": "First line of metadata.<br>Second line of metadata.<br>Third line of metadata."
+		},
+		{
+			"label": "Description",
+			"value": "Testing multilingual metadata."
+		}
+	],
+
+	"attribution": "IIIF Viewer Testing Laboratory. Example content.",
+
+	"license": "http://creativecommons.org/publicdomain/zero/1.0/",
+
+	"logo": "https://example.org/logo.png",
+
+	"related": {
+		"@id": "https://example.org/collection",
+		"format": "text/html",
+		"label": "View collection"
+	},
+
+	"seeAlso": {
+		"@id": "https://example.org/metadata/record.json",
+		"format": "application/json",
+		"profile": "http://iiif.io/api/search/1/search",
+		"label": "Additional metadata"
+	},
+
+	"rendering": [
+		{
+			"@id": "https://example.org/downloads/original.pdf",
+			"format": "application/pdf",
+			"label": "Download PDF"
+		},
+		{
+			"@id": "https://example.org/downloads/transcription.txt",
+			"format": "text/plain",
+			"label": "Download transcription"
+		}
+	],
+
+	"thumbnail": {
+		"@id": "https://iiif.io/api/image/3.0/example/reference/full/200,/0/default.jpg",
+		"format": "image/jpeg"
+	},
+
+	"viewingDirection": "left-to-right",
+	"viewingHint": "paged",
+
+	"sequences": [
+		{
+			"@id": "https://example.org/iiif/sequence/normal",
+			"@type": "sc:Sequence",
+			"label": "Normal Sequence",
+			"viewingDirection": "left-to-right",
+			"viewingHint": "paged",
+
+			"canvases": [
+				{
+					"@id": "https://example.org/iiif/canvas/canvas-1",
+					"@type": "sc:Canvas",
+					"label": "01 - Single Image",
+					"width": 6000,
+					"height": 4000,
+
+					"thumbnail": {
+						"@id": "https://iiif.io/api/image/3.0/example/reference/full/200,/0/default.jpg",
+						"format": "image/jpeg"
+					},
+
+					"images": [
+						{
+							"@id": "https://example.org/iiif/annotation/painting-1",
+							"@type": "oa:Annotation",
+							"motivation": "sc:painting",
+
+							"resource": {
+								"@id": "https://iiif.io/api/image/3.0/example/reference/full/max/0/default.jpg",
+								"@type": "dctypes:Image",
+								"format": "image/jpeg",
+								"width": 6000,
+								"height": 4000,
+
+								"service": {
+									"@context": "http://iiif.io/api/image/2/context.json",
+									"@id": "https://iiif.io/api/image/3.0/example/reference",
+									"profile": "http://iiif.io/api/image/2/level2.json"
+								}
+							},
+
+							"on": "https://example.org/iiif/canvas/canvas-1"
+						}
+					]
+				},
+
+				{
+					"@id": "https://example.org/iiif/canvas/canvas-2",
+					"@type": "sc:Canvas",
+					"label": "02 - Image Choice",
+					"width": 6000,
+					"height": 4000,
+
+					"images": [
+						{
+							"@id": "https://example.org/iiif/annotation/painting-2",
+							"@type": "oa:Annotation",
+							"motivation": "sc:painting",
+
+							"resource": {
+								"@type": "oa:Choice",
+								"default": {
+									"@id": "https://iiif.io/api/image/3.0/example/reference/full/max/0/default.jpg",
+									"@type": "dctypes:Image",
+									"format": "image/jpeg",
+									"width": 6000,
+									"height": 4000,
+									"label": "JPEG image"
+								},
+								"item": [
+									{
+										"@id": "https://iiif.io/api/image/3.0/example/reference/full/max/0/default.png",
+										"@type": "dctypes:Image",
+										"format": "image/png",
+										"width": 6000,
+										"height": 4000,
+										"label": "PNG image"
+									}
+								]
+							},
+
+							"on": "https://example.org/iiif/canvas/canvas-2"
+						}
+					]
+				},
+
+				{
+					"@id": "https://example.org/iiif/canvas/canvas-3",
+					"@type": "sc:Canvas",
+					"label": "03 - Image with Annotations",
+					"width": 6000,
+					"height": 4000,
+
+					"images": [
+						{
+							"@id": "https://example.org/iiif/annotation/painting-3",
+							"@type": "oa:Annotation",
+							"motivation": "sc:painting",
+							"resource": {
+								"@id": "https://iiif.io/api/image/3.0/example/reference/full/max/0/default.jpg",
+								"@type": "dctypes:Image",
+								"format": "image/jpeg",
+								"width": 6000,
+								"height": 4000
+							},
+							"on": "https://example.org/iiif/canvas/canvas-3"
+						}
+					],
+
+					"otherContent": [
+						{
+							"@id": "https://example.org/iiif/canvas/canvas-3/annotations",
+							"@type": "sc:AnnotationList",
+							"label": "User annotations",
+
+							"resources": [
+								{
+									"@id": "https://example.org/iiif/annotation/comment-1",
+									"@type": "oa:Annotation",
+									"motivation": "oa:commenting",
+
+									"resource": {
+										"@type": "cnt:ContentAsText",
+										"chars": "This is an annotation attached to a specific image region.",
+										"format": "text/plain"
+									},
+
+									"on": {
+										"@type": "oa:SpecificResource",
+										"full": "https://example.org/iiif/canvas/canvas-3",
+										"selector": {
+											"@type": "oa:FragmentSelector",
+											"value": "xywh=1000,800,1500,1000"
+										}
+									}
+								},
+
+								{
+									"@id": "https://example.org/iiif/annotation/comment-2",
+									"@type": "oa:Annotation",
+									"motivation": "oa:commenting",
+
+									"resource": {
+										"@type": "cnt:ContentAsText",
+										"chars": "A second annotation, with a different target region.",
+										"format": "text/plain"
+									},
+
+									"on": {
+										"@type": "oa:SpecificResource",
+										"full": "https://example.org/iiif/canvas/canvas-3",
+										"selector": {
+											"@type": "oa:FragmentSelector",
+											"value": "xywh=3000,1500,1000,1200"
+										}
+									}
+								},
+
+								{
+									"@id": "https://example.org/iiif/annotation/tag-1",
+									"@type": "oa:Annotation",
+									"motivation": "oa:tagging",
+
+									"resource": {
+										"@type": "cnt:ContentAsText",
+										"chars": "Architecture",
+										"format": "text/plain"
+									},
+
+									"on": {
+										"@type": "oa:SpecificResource",
+										"full": "https://example.org/iiif/canvas/canvas-3",
+										"selector": {
+											"@type": "oa:FragmentSelector",
+											"value": "xywh=500,500,500,500"
+										}
+									}
+								}
+							]
+						}
+					]
+				},
+
+				{
+					"@id": "https://example.org/iiif/canvas/canvas-4",
+					"@type": "sc:Canvas",
+					"label": "04 - Multiple Painting Annotations",
+					"width": 6000,
+					"height": 4000,
+
+					"images": [
+						{
+							"@id": "https://example.org/iiif/annotation/painting-4a",
+							"@type": "oa:Annotation",
+							"motivation": "sc:painting",
+
+							"resource": {
+								"@id": "https://iiif.io/api/image/3.0/example/reference/region/0,0,3000,4000/full/0/default.jpg",
+								"@type": "dctypes:Image",
+								"format": "image/jpeg",
+								"width": 3000,
+								"height": 4000
+							},
+
+							"on": {
+								"@type": "oa:SpecificResource",
+								"full": "https://example.org/iiif/canvas/canvas-4",
+								"selector": {
+									"@type": "oa:FragmentSelector",
+									"value": "xywh=0,0,3000,4000"
+								}
+							}
+						},
+
+						{
+							"@id": "https://example.org/iiif/annotation/painting-4b",
+							"@type": "oa:Annotation",
+							"motivation": "sc:painting",
+
+							"resource": {
+								"@id": "https://iiif.io/api/image/3.0/example/reference/region/3000,0,3000,4000/full/0/default.jpg",
+								"@type": "dctypes:Image",
+								"format": "image/jpeg",
+								"width": 3000,
+								"height": 4000
+							},
+
+							"on": {
+								"@type": "oa:SpecificResource",
+								"full": "https://example.org/iiif/canvas/canvas-4",
+								"selector": {
+									"@type": "oa:FragmentSelector",
+									"value": "xywh=3000,0,3000,4000"
+								}
+							}
+						}
+					]
+				},
+
+				{
+					"@id": "https://example.org/iiif/canvas/canvas-5",
+					"@type": "sc:Canvas",
+					"label": "05 - Text Transcription",
+					"width": 6000,
+					"height": 4000,
+
+					"images": [
+						{
+							"@id": "https://example.org/iiif/annotation/painting-5",
+							"@type": "oa:Annotation",
+							"motivation": "sc:painting",
+
+							"resource": {
+								"@id": "https://iiif.io/api/image/3.0/example/reference/full/max/0/default.jpg",
+								"@type": "dctypes:Image",
+								"format": "image/jpeg",
+								"width": 6000,
+								"height": 4000
+							},
+
+							"on": "https://example.org/iiif/canvas/canvas-5"
+						}
+					],
+
+					"otherContent": [
+						{
+							"@id": "https://example.org/iiif/canvas/canvas-5/text",
+							"@type": "sc:AnnotationList",
+							"label": "Transcription",
+
+							"resources": [
+								{
+									"@id": "https://example.org/iiif/annotation/transcription-1",
+									"@type": "oa:Annotation",
+									"motivation": "oa:supplementing",
+
+									"resource": {
+										"@type": "cnt:ContentAsText",
+										"chars": "This is a sample transcription of the document. It can contain multiple sentences and paragraphs.",
+										"format": "text/plain"
+									},
+
+									"on": "https://example.org/iiif/canvas/canvas-5"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+
+	"structures": [
+		{
+			"@id": "https://example.org/iiif/range/main",
+			"@type": "sc:Range",
+			"label": "Contents",
+
+			"ranges": [
+				{
+					"@id": "https://example.org/iiif/range/section-1",
+					"@type": "sc:Range",
+					"label": "Section 1 - Images",
+
+					"canvases": [
+						"https://example.org/iiif/canvas/canvas-1",
+						"https://example.org/iiif/canvas/canvas-2"
+					]
+				},
+
+				{
+					"@id": "https://example.org/iiif/range/section-2",
+					"@type": "sc:Range",
+					"label": "Section 2 - Annotations",
+
+					"canvases": [
+						"https://example.org/iiif/canvas/canvas-3",
+						"https://example.org/iiif/canvas/canvas-4"
+					]
+				},
+
+				{
+					"@id": "https://example.org/iiif/range/section-3",
+					"@type": "sc:Range",
+					"label": "Section 3 - Text",
+
+					"canvases": [
+						"https://example.org/iiif/canvas/canvas-5"
+					]
+				}
+			]
+		}
+	]
+}

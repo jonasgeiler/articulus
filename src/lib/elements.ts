@@ -12,5 +12,9 @@ function getElement<H extends HTMLElement>(elementId: string): H {
 
 export const manifestUrlInput = getElement<HTMLInputElement>("manifestUrlInput");
 
+export const dataColumn = getElement<HTMLDivElement>("dataColumn");
+export const sequencesColumn = getElement<HTMLDivElement>("sequencesColumn");
+export const canvasColumn = getElement<HTMLDivElement>("canvasColumn");
+
 export const errorModal = getElement<HTMLDialogElement>("errorModal");
 export const errorModalTrace = getElement("errorModalTrace");

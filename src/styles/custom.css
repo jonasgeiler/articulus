@@ -30,6 +30,11 @@ ul.listify {
 	padding: revert;
 }
 
+/* Don't vertically center column content */
+main.row {
+	align-items: normal;
+}
+
 #canvasContainer {
 	white-space: nowrap;
 	overflow: auto;
@@ -80,4 +85,15 @@ ul.listify {
 }
 .cursor-pointer {
 	cursor: pointer;
+}
+
+
+dt {
+	margin-top: .5rem;
+}
+dd {
+	margin-bottom: .5rem;
+}
+dd + dt {
+	margin-top: 1rem;
 }
