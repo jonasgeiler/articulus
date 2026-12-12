@@ -10,36 +10,36 @@ let sanitizer: SanitizerConfig | Sanitizer = {
 	elements: [
 		{
 			name: "a",
-			attributes: ["href"]
+			attributes: ["href"],
 		},
 		{
 			name: "b",
-			attributes: []
+			attributes: [],
 		},
 		{
 			name: "br",
-			attributes: []
+			attributes: [],
 		},
 		{
 			name: "i",
-			attributes: []
+			attributes: [],
 		},
 		{
 			name: "img",
-			attributes: ["src", "alt"]
+			attributes: ["src", "alt"],
 		},
 		{
 			name: "p",
-			attributes: []
+			attributes: [],
 		},
 		{
 			name: "span",
-			attributes: []
+			attributes: [],
 		},
 	],
 	comments: false,
 };
-if ('Sanitizer' in window) {
+if ("Sanitizer" in window) {
 	// If supported, create an actual Sanitizer instance.
 	sanitizer = new Sanitizer(sanitizer);
 }

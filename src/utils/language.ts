@@ -1,5 +1,5 @@
-import type { LanguagePropertySchema } from "../lib/schemas.ts";
 import type { InferOutput } from "valibot";
+import type { LanguagePropertySchema } from "../lib/schemas.ts";
 
 type LanguageProperty = InferOutput<typeof LanguagePropertySchema>;
 
@@ -29,7 +29,7 @@ export function stringifyLanguageProperty(input: LanguageProperty): string {
 		const matches = values.filter(
 			(value) =>
 				value.language !== undefined &&
-				languageMatches(value.language, preference)
+				languageMatches(value.language, preference),
 		);
 
 		if (matches.length > 0) {
@@ -48,9 +48,8 @@ export function stringifyLanguageProperty(input: LanguageProperty): string {
 	// Rule 4:
 	// All values have a language, but none match.
 	// Select one language and display all values in that language.
-	const fallbackLanguage = values[0]!.language!;
 	return values
-		.filter((value) => value.language === fallbackLanguage)
+		.filter((value) => value.language === document.documentElement.lang)
 		.map((value) => value.text)
 		.join(", ");
 }
@@ -77,7 +76,7 @@ function normalizeValues(input: LanguageProperty): {
 
 function languageMatches(
 	valueLanguage: string,
-	preferredLanguage: string
+	preferredLanguage: string,
 ): boolean {
 	const value = normalizeLanguage(valueLanguage);
 	const preferred = normalizeLanguage(preferredLanguage);
@@ -90,10 +89,7 @@ function languageMatches(
 	// Language-family match:
 	// "de-AT" matches "de"
 	// "de" matches "de-AT"
-	return (
-		value.startsWith(`${preferred}-`) ||
-		preferred.startsWith(`${value}-`)
-	);
+	return value.startsWith(`${preferred}-`) || preferred.startsWith(`${value}-`);
 }
 
 const LANGUAGE_ALIASES: Record<string, string> = {

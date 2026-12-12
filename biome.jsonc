@@ -12,10 +12,20 @@
 		"defaultBranch": "main"
 	},
 	"files": {
-		"ignoreUnknown": false
+		"ignoreUnknown": false,
+		"includes": [
+			"**",
+			"!**/.yaak",
+			"!**/LICENSE.md"
+		]
 	},
 	"formatter": {
 		"enabled": true
+	},
+	"markdown": {
+		"formatter": {
+			"proseWrap": "always"
+		}
 	},
 	"json": {
 		"formatter": {
@@ -29,6 +39,14 @@
 			"style": {
 				// I use template strings only for two concatenations or more.
 				"useTemplate": "off"
+			},
+			"a11y": {
+				// Most SVGs get loaded as <img> or favicon, so redundant.
+				"noSvgWithoutTitle": "off"
+			},
+			"complexity": {
+				// Since I'm building upon BeerCSS I sometimes need to use !important.
+				"noImportantStyles": "off"
 			}
 		}
 	},

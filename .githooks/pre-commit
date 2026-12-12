@@ -17,6 +17,6 @@ for pid in $(jobs -p); do
   wait "${pid}" || ((failed++))
 done
 if ((failed > 0)); then
-  echo "${failed} job(s) failed."
+  echo "! ${failed} job(s) failed."
   exit 1
 fi

@@ -1,11 +1,12 @@
-
 {
 	"@context": "http://iiif.io/api/presentation/3/context.json",
 	"id": "https://example.org/iiif/manifest/test-manifest",
 	"type": "Manifest",
 
 	"label": {
-		"en": ["IIIF Viewer Feature Test Collection"]
+		"en": [
+			"IIIF Viewer Feature Test Collection"
+		]
 	},
 
 	"summary": {
@@ -16,35 +17,87 @@
 
 	"metadata": [
 		{
-			"label": {"en": ["Creator"]},
-			"value": {"en": ["IIIF Viewer Testing Laboratory"]}
-		},
-		{
-			"label": {"en": ["Date"]},
-			"value": {"en": ["2026"]}
-		},
-		{
-			"label": {"en": ["Language"]},
+			"label": {
+				"en": [
+					"Creator"
+				]
+			},
 			"value": {
-				"en": ["English", "German", "French"]
+				"en": [
+					"IIIF Viewer Testing Laboratory"
+				]
 			}
 		},
 		{
-			"label": {"en": ["Collection"]},
-			"value": {"en": ["Digital Manuscripts"]}
-		},
-		{
-			"label": {"en": ["Identifier"]},
-			"value": {"en": ["TEST-IIIF-001"]}
-		},
-		{
-			"label": {"en": ["Subject"]},
+			"label": {
+				"en": [
+					"Date"
+				]
+			},
 			"value": {
-				"en": ["Art", "Manuscripts", "Photography"]
+				"en": [
+					"2026"
+				]
 			}
 		},
 		{
-			"label": {"en": ["Multiline metadata"]},
+			"label": {
+				"en": [
+					"Language"
+				]
+			},
+			"value": {
+				"en": [
+					"English",
+					"German",
+					"French"
+				]
+			}
+		},
+		{
+			"label": {
+				"en": [
+					"Collection"
+				]
+			},
+			"value": {
+				"en": [
+					"Digital Manuscripts"
+				]
+			}
+		},
+		{
+			"label": {
+				"en": [
+					"Identifier"
+				]
+			},
+			"value": {
+				"en": [
+					"TEST-IIIF-001"
+				]
+			}
+		},
+		{
+			"label": {
+				"en": [
+					"Subject"
+				]
+			},
+			"value": {
+				"en": [
+					"Art",
+					"Manuscripts",
+					"Photography"
+				]
+			}
+		},
+		{
+			"label": {
+				"en": [
+					"Multiline metadata"
+				]
+			},
 			"value": {
 				"en": [
 					"First line of metadata.",
@@ -54,18 +107,35 @@
 			}
 		},
 		{
-			"label": {"de": ["Beschreibung"], "en": ["Description"]},
+			"label": {
+				"de": [
+					"Beschreibung"
+				],
+				"en": [
+					"Description"
+				]
+			},
 			"value": {
-				"de": ["Ein Test für mehrsprachige Metadaten."],
-				"en": ["Testing multilingual metadata."]
+				"de": [
+					"Ein Test für mehrsprachige Metadaten."
+				],
+				"en": [
+					"Testing multilingual metadata."
+				]
 			}
 		}
 	],
 
 	"requiredStatement": {
-		"label": {"en": ["Attribution"]},
+		"label": {
+			"en": [
+				"Attribution"
+			]
+		},
 		"value": {
-			"en": ["IIIF Viewer Testing Laboratory. Example content."]
+			"en": [
+				"IIIF Viewer Testing Laboratory. Example content."
+			]
 		}
 	},
 
@@ -75,12 +145,20 @@
 		{
 			"id": "https://example.org/",
 			"type": "Agent",
-			"label": {"en": ["Example Digital Archive"]},
+			"label": {
+				"en": [
+					"Example Digital Archive"
+				]
+			},
 			"homepage": [
 				{
 					"id": "https://example.org/",
 					"type": "Text",
-					"label": {"en": ["Institution website"]},
+					"label": {
+						"en": [
+							"Institution website"
+						]
+					},
 					"format": "text/html"
 				}
 			],
@@ -98,7 +176,11 @@
 		{
 			"id": "https://example.org/collection",
 			"type": "Text",
-			"label": {"en": ["View collection"]},
+			"label": {
+				"en": [
+					"View collection"
+				]
+			},
 			"format": "text/html"
 		}
 	],
@@ -108,7 +190,11 @@
 			"id": "https://example.org/metadata/record.json",
 			"type": "Dataset",
 			"format": "application/json",
-			"label": {"en": ["Additional metadata"]}
+			"label": {
+				"en": [
+					"Additional metadata"
+				]
+			}
 		}
 	],
 
@@ -117,19 +203,29 @@
 			"id": "https://example.org/downloads/original.pdf",
 			"type": "Text",
 			"format": "application/pdf",
-			"label": {"en": ["Download PDF"]}
+			"label": {
+				"en": [
+					"Download PDF"
+				]
+			}
 		},
 		{
 			"id": "https://example.org/downloads/transcription.txt",
 			"type": "Text",
 			"format": "text/plain",
-			"label": {"en": ["Download transcription"]}
+			"label": {
+				"en": [
+					"Download transcription"
+				]
+			}
 		}
 	],
 
 	"navDate": "2026-01-15T12:00:00Z",
 
-	"behavior": ["paged"],
+	"behavior": [
+		"paged"
+	],
 
 	"thumbnail": [
 		{
@@ -153,7 +249,11 @@
 		{
 			"id": "https://example.org/iiif/canvas/canvas-1",
 			"type": "Canvas",
-			"label": {"en": ["01 - Single Image"]},
+			"label": {
+				"en": [
+					"01 - Single Image"
+				]
+			},
 			"width": 6000,
 			"height": 4000,
 
@@ -198,7 +298,11 @@
 		{
 			"id": "https://example.org/iiif/canvas/canvas-2",
 			"type": "Canvas",
-			"label": {"en": ["02 - Image Choice"]},
+			"label": {
+				"en": [
+					"02 - Image Choice"
+				]
+			},
 			"width": 6000,
 			"height": 4000,
 
@@ -213,7 +317,11 @@
 							"motivation": "painting",
 							"body": {
 								"type": "Choice",
-								"label": {"en": ["Choose image format"]},
+								"label": {
+									"en": [
+										"Choose image format"
+									]
+								},
 								"items": [
 									{
 										"id": "https://iiif.io/api/image/3.0/example/reference/full/max/0/default.jpg",
@@ -221,7 +329,11 @@
 										"format": "image/jpeg",
 										"width": 6000,
 										"height": 4000,
-										"label": {"en": ["JPEG image"]},
+										"label": {
+											"en": [
+												"JPEG image"
+											]
+										},
 										"service": [
 											{
 												"id": "https://iiif.io/api/image/3.0/example/reference",
@@ -236,7 +348,11 @@
 										"format": "image/png",
 										"width": 6000,
 										"height": 4000,
-										"label": {"en": ["PNG image"]},
+										"label": {
+											"en": [
+												"PNG image"
+											]
+										},
 										"service": [
 											{
 												"id": "https://iiif.io/api/image/3.0/example/reference",
@@ -257,7 +373,11 @@
 		{
 			"id": "https://example.org/iiif/canvas/canvas-3",
 			"type": "Canvas",
-			"label": {"en": ["03 - Image with Annotations"]},
+			"label": {
+				"en": [
+					"03 - Image with Annotations"
+				]
+			},
 			"width": 6000,
 			"height": 4000,
 
@@ -294,7 +414,11 @@
 				{
 					"id": "https://example.org/iiif/canvas/canvas-3/annotations",
 					"type": "AnnotationPage",
-					"label": {"en": ["User annotations"]},
+					"label": {
+						"en": [
+							"User annotations"
+						]
+					},
 					"items": [
 						{
 							"id": "https://example.org/iiif/annotation/comment-1",
@@ -339,7 +463,11 @@
 		{
 			"id": "https://example.org/iiif/canvas/canvas-4",
 			"type": "Canvas",
-			"label": {"en": ["04 - Multiple Painting Annotations"]},
+			"label": {
+				"en": [
+					"04 - Multiple Painting Annotations"
+				]
+			},
 			"width": 6000,
 			"height": 4000,
 
@@ -382,7 +510,11 @@
 		{
 			"id": "https://example.org/iiif/canvas/canvas-5",
 			"type": "Canvas",
-			"label": {"en": ["05 - Text Transcription"]},
+			"label": {
+				"en": [
+					"05 - Text Transcription"
+				]
+			},
 			"width": 6000,
 			"height": 4000,
 
@@ -412,7 +544,11 @@
 				{
 					"id": "https://example.org/iiif/canvas/canvas-5/text",
 					"type": "AnnotationPage",
-					"label": {"en": ["Transcription"]},
+					"label": {
+						"en": [
+							"Transcription"
+						]
+					},
 					"items": [
 						{
 							"id": "https://example.org/iiif/annotation/transcription-1",
@@ -436,51 +572,87 @@
 		{
 			"id": "https://example.org/iiif/range/main",
 			"type": "Range",
-			"label": {"en": ["Contents"]},
+			"label": {
+				"en": [
+					"Contents"
+				]
+			},
 			"items": [
 				{
 					"id": "https://example.org/iiif/range/section-1",
 					"type": "Range",
-					"label": {"en": ["Section 1 - Images"]},
+					"label": {
+						"en": [
+							"Section 1 - Images"
+						]
+					},
 					"items": [
 						{
 							"id": "https://example.org/iiif/canvas/canvas-1",
 							"type": "Canvas",
-							"label": {"en": ["Single Image"]}
+							"label": {
+								"en": [
+									"Single Image"
+								]
+							}
 						},
 						{
 							"id": "https://example.org/iiif/canvas/canvas-2",
 							"type": "Canvas",
-							"label": {"en": ["Image Choice"]}
+							"label": {
+								"en": [
+									"Image Choice"
+								]
+							}
 						}
 					]
 				},
 				{
 					"id": "https://example.org/iiif/range/section-2",
 					"type": "Range",
-					"label": {"en": ["Section 2 - Annotations"]},
+					"label": {
+						"en": [
+							"Section 2 - Annotations"
+						]
+					},
 					"items": [
 						{
 							"id": "https://example.org/iiif/canvas/canvas-3",
 							"type": "Canvas",
-							"label": {"en": ["Image with Annotations"]}
+							"label": {
+								"en": [
+									"Image with Annotations"
+								]
+							}
 						},
 						{
 							"id": "https://example.org/iiif/canvas/canvas-4",
 							"type": "Canvas",
-							"label": {"en": ["Multiple Images"]}
+							"label": {
+								"en": [
+									"Multiple Images"
+								]
+							}
 						}
 					]
 				},
 				{
 					"id": "https://example.org/iiif/range/section-3",
 					"type": "Range",
-					"label": {"en": ["Section 3 - Text"]},
+					"label": {
+						"en": [
+							"Section 3 - Text"
+						]
+					},
 					"items": [
 						{
 							"id": "https://example.org/iiif/canvas/canvas-5",
 							"type": "Canvas",
-							"label": {"en": ["Text Transcription"]}
+							"label": {
+								"en": [
+									"Text Transcription"
+								]
+							}
 						}
 					]
 				}

@@ -1,41 +1,41 @@
 {
-  "name": "articulus",
-  "private": true,
-  "type": "module",
-  "devEngines": {
-    "runtime": {
-      "name": "node",
-      "version": "26.12.0",
-      "onFail": "download"
-    },
-    "packageManager": {
-      "name": "pnpm",
-      "version": "12.4.2",
-      "onFail": "download"
-    }
-  },
-  "devDependencies": {
-    "@biomejs/biome": "^2.6.10",
-    "typescript": "~6.0.2",
-    "vite": "^8.2.0"
-  },
-  "engines": {
-    "node": ">=24"
-  },
-  "dependencies": {
-    "@aegisjsproject/sanitizer": "^0.3.0",
-    "beercss": "^5.0.3",
-    "valibot": "^1.4.2"
-  },
-  "scripts": {
-    "prepare": "git config core.hooksPath .githooks",
-    "dev": "vite",
-    "check": "pnpm run '/^check:.*/'",
-    "check:biome": "biome check",
-    "check:tsc": "tsc",
-    "fix": "biome check --fix",
-    "unsafe-fix": "biome check --unsafe --fix",
-    "build": "tsc && vite build",
-    "preview": "vite preview"
-  }
+	"name": "articulus",
+	"private": true,
+	"type": "module",
+	"devEngines": {
+		"runtime": {
+			"name": "node",
+			"version": "26.12.0",
+			"onFail": "download"
+		},
+		"packageManager": {
+			"name": "pnpm",
+			"version": "12.4.2",
+			"onFail": "download"
+		}
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.10",
+		"typescript": "~6.0.2",
+		"vite": "^8.2.0"
+	},
+	"engines": {
+		"node": ">=24"
+	},
+	"dependencies": {
+		"@aegisjsproject/sanitizer": "^0.3.0",
+		"beercss": "^5.0.3",
+		"valibot": "^1.4.2"
+	},
+	"scripts": {
+		"prepare": "git config core.hooksPath .githooks",
+		"dev": "vite",
+		"check": "pnpm run '/^check:.*/'",
+		"check:biome": "biome check",
+		"check:tsc": "tsc",
+		"fix": "biome check --fix",
+		"unsafe-fix": "biome check --unsafe --fix",
+		"build": "tsc && vite build",
+		"preview": "vite preview"
+	}
 }

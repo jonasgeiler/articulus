@@ -10,7 +10,8 @@ function getElement<H extends HTMLElement>(elementId: string): H {
 	return element as H;
 }
 
-export const manifestUrlInput = getElement<HTMLInputElement>("manifestUrlInput");
+export const manifestUrlInput =
+	getElement<HTMLInputElement>("manifestUrlInput");
 
 export const dataColumn = getElement<HTMLDivElement>("dataColumn");
 export const sequencesColumn = getElement<HTMLDivElement>("sequencesColumn");

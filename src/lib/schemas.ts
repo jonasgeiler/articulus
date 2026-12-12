@@ -1,4 +1,4 @@
-import * as v from 'valibot';
+import * as v from "valibot";
 
 export const ViewingDirection = {
 	LeftToRight: "left-to-right",
@@ -44,10 +44,7 @@ export const DetailedURISchema = v.object({
 
 export const URISchema = v.pipe(v.string(), v.url());
 
-export const URIPropertySchema = v.union([
-	URISchema,
-	DetailedURISchema,
-]);
+export const URIPropertySchema = v.union([URISchema, DetailedURISchema]);
 
 export const RepeatableURIPropertySchema = v.union([
 	URISchema,
@@ -96,10 +93,14 @@ export const CanvasSchema = v.object({
 
 	/* Descriptive Properties */
 	label: LanguagePropertySchema,
-	metadata: v.exactOptional(v.array(v.object({
-		label: LanguagePropertySchema,
-		value: LanguagePropertySchema,
-	}))),
+	metadata: v.exactOptional(
+		v.array(
+			v.object({
+				label: LanguagePropertySchema,
+				value: LanguagePropertySchema,
+			}),
+		),
+	),
 	description: v.exactOptional(LanguagePropertySchema),
 
 	/* Technical Properties  */
@@ -116,10 +117,14 @@ export const SequenceSchema = v.object({
 
 	/* Descriptive Properties */
 	label: v.exactOptional(LanguagePropertySchema),
-	metadata: v.exactOptional(v.array(v.object({
-		label: LanguagePropertySchema,
-		value: LanguagePropertySchema,
-	}))),
+	metadata: v.exactOptional(
+		v.array(
+			v.object({
+				label: LanguagePropertySchema,
+				value: LanguagePropertySchema,
+			}),
+		),
+	),
 	description: v.exactOptional(LanguagePropertySchema),
 	thumbnail: v.exactOptional(ServicePropertySchema),
 
@@ -150,10 +155,14 @@ export const ManifestSchema = v.object({
 
 	/* Descriptive Properties */
 	label: LanguagePropertySchema,
-	metadata: v.exactOptional(v.array(v.object({
-		label: LanguagePropertySchema,
-		value: LanguagePropertySchema,
-	}))),
+	metadata: v.exactOptional(
+		v.array(
+			v.object({
+				label: LanguagePropertySchema,
+				value: LanguagePropertySchema,
+			}),
+		),
+	),
 	description: LanguagePropertySchema,
 	thumbnail: v.exactOptional(ServicePropertySchema),
 

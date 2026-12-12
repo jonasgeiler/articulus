@@ -4,9 +4,9 @@ on:
   push:
     branches:
       - "main"
-      - 'renovate/**'
+      - "renovate/**"
     paths: &paths
-      - '.github/workflows/*.ya?ml'
+      - ".github/workflows/*.ya?ml"
 
   pull_request:
     branches:
