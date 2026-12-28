@@ -3,8 +3,9 @@
 > A simple IIIF manifest inspector, rewritten from a previous learning project
 > to be more flexible and capable.
 
-> [!NOTE] This is not a fully fledged IIIF viewer, it is more of a tool to print
-> all data of a manifest. However it can still be used as a viewer, implementing
+> [!NOTE]  
+> This is not a fully fledged IIIF viewer, it is more of a tool to print all
+> data of a manifest. However it can still be used as a viewer, implementing
 > most basic features of one.
 
 This is a rewrite of [onb-api-iiif-viewer], which was focused only on the
