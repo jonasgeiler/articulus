@@ -61,25 +61,6 @@ main.row {
 	text-decoration: underline;
 }
 
-/* Makes the canvas view zoom on hover */
-#currentImageContainer {
-	overflow: hidden;
-	cursor: zoom-in;
-
-	/* Default for --mouse-pos */
-	--mouse-pos: 50% 50%;
-}
-#currentImage {
-	width: 100%;
-	object-fit: contain;
-
-	/* --mouse-pos is set by JavaScript */
-	transform-origin: var(--mouse-pos);
-}
-#currentImageContainer:hover #currentImage {
-	transform: scale(3);
-}
-
 /* Custom helpers */
 .border-radius-initial {
 	border-radius: initial;
@@ -93,6 +74,12 @@ main.row {
 }
 .fit-contain {
 	object-fit: contain !important;
+}
+.max-responsive {
+	max-width: 100%;
+}
+.full-width {
+	width: 100%;
 }
 
 dt {

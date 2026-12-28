@@ -72,7 +72,7 @@ export class MetadataCard extends Card {
 		const imageContainerEl = document.createElement("dd");
 
 		const imageEl = document.createElement("img");
-		imageEl.classList.add("small-width", "small-height");
+		imageEl.classList.add("max-responsive");
 		imageEl.loading = "lazy";
 		imageEl.src = src;
 		imageEl.alt = label;
@@ -83,13 +83,13 @@ export class MetadataCard extends Card {
 }
 
 export class ListCard extends Card {
-	readonly #listElement: HTMLDListElement;
+	readonly #listEl: HTMLUListElement;
 
 	constructor(title: string) {
 		super(title);
-		this.#listElement = document.createElement("ul");
-		this.#listElement.classList.add("list", "border", "no-margin");
-		this.cardEl.appendChild(this.#listElement);
+		this.#listEl = document.createElement("ul");
+		this.#listEl.classList.add("list", "border", "no-margin");
+		this.cardEl.appendChild(this.#listEl);
 	}
 
 	public addItem(label: string, href?: string, thumbnailSrc?: string) {
@@ -119,6 +119,48 @@ export class ListCard extends Card {
 		}
 		itemEl.appendChild(textContainerEl);
 
-		this.#listElement.appendChild(itemEl);
+		this.#listEl.appendChild(itemEl);
+	}
+}
+
+export class CanvasCard extends Card {
+	constructor(
+		title: string,
+		label: string,
+		canvasSrc: string,
+		fullSrc: string,
+	) {
+		super(title);
+
+		const viewBtnEl = document.createElement("a");
+		viewBtnEl.classList.add("button", "responsive", "vertical-margin");
+		viewBtnEl.href = fullSrc;
+		viewBtnEl.target = "_blank";
+		viewBtnEl.rel = "noopener noreferrer";
+
+		const viewBtnIconEl = document.createElement("i");
+		viewBtnIconEl.ariaHidden = "true";
+		viewBtnIconEl.innerHTML = "open_in_new";
+		viewBtnEl.appendChild(viewBtnIconEl);
+
+		const viewBtnTextEl = document.createElement("span");
+		const viewBtnTextNode = document.createTextNode("Open full view");
+		viewBtnTextEl.appendChild(viewBtnTextNode);
+		viewBtnEl.appendChild(viewBtnTextNode);
+
+		this.cardEl.appendChild(viewBtnEl);
+
+		const canvasEl = document.createElement("img");
+		canvasEl.classList.add(
+			"full-width",
+			"fit-contain",
+			"screen-50",
+			"secondary-container",
+			"padding",
+		);
+		canvasEl.loading = "eager";
+		canvasEl.src = canvasSrc;
+		canvasEl.alt = label;
+		this.cardEl.appendChild(canvasEl);
 	}
 }

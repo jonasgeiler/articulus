@@ -13,6 +13,9 @@ function getElement<H extends HTMLElement>(elementId: string): H {
 export const manifestUrlInput =
 	getElement<HTMLInputElement>("manifestUrlInput");
 
+export const loadingSpinner = getElement<HTMLProgressElement>("loadingSpinner");
+
+export const mainGrid = getElement<HTMLElement>("mainGrid");
 export const infoColumn = getElement<HTMLDivElement>("infoColumn");
 export const sequencesColumn = getElement<HTMLDivElement>("sequencesColumn");
 export const canvasColumn = getElement<HTMLDivElement>("canvasColumn");

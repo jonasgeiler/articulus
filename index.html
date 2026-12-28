@@ -8,17 +8,18 @@
   </head>
   <body>
 
-	  <header class="primary bottom-margin">
+	  <header class="primary fixed">
 		  <nav class="wrap vertical-padding">
 			  <form class="field label prefix round inverse-primary max" id="manifestUrlForm">
 				  <i aria-hidden="true">link_2</i>
 				  <input type="url" name="manifestUrl" id="manifestUrlInput" />
 				  <label for="manifestUrlInput">Manifest URL</label>
+				  <progress id="loadingSpinner" aria-label="Manifest loading…" class="circle indeterminate"></progress>
 			  </form>
 		  </nav>
 	  </header>
 
-	  <main class="grid">
+	  <main id="mainGrid" class="grid" aria-busy="true" aria-describedby="loadingSpinner">
 		  <div class="s4 column" id="infoColumn"></div>
 		  <div class="s4 column" id="sequencesColumn"></div>
 		  <div class="s4 column" id="canvasColumn"></div>

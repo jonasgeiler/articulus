@@ -1,7 +1,13 @@
 import "beercss";
 import "./styles/custom.css";
-import { ListCard, MetadataCard } from "./lib/components.ts";
-import { infoColumn, sequencesColumn } from "./lib/elements.ts";
+import { CanvasCard, ListCard, MetadataCard } from "./lib/components.ts";
+import {
+	canvasColumn,
+	infoColumn,
+	loadingSpinner,
+	mainGrid,
+	sequencesColumn,
+} from "./lib/elements.ts";
 import { manifestUrl } from "./lib/manifest-url.ts";
 import { displayError } from "./utils/error.ts";
 import { getProviders, getRequiredStatement } from "./utils/iiif.ts";
@@ -56,15 +62,15 @@ if (
 	manifestRequiredStatement ||
 	manifestRights.length
 ) {
-	const basicInfoCard = new MetadataCard("Basic info");
+	const infoCard = new MetadataCard("Resource Info");
 	if (manifestLabel) {
-		basicInfoCard.addMetadatum("Label", manifestLabel);
+		infoCard.addMetadatum("Label", manifestLabel);
 	}
 	if (manifestSummary) {
-		basicInfoCard.addMetadatum("Summary", manifestSummary);
+		infoCard.addMetadatum("Summary", manifestSummary);
 	}
 	if (manifestRequiredStatement) {
-		basicInfoCard.addMetadatum(
+		infoCard.addMetadatum(
 			manifestRequiredStatement.label,
 			manifestRequiredStatement.value,
 		);
@@ -85,15 +91,15 @@ if (
 				: manifestRights.length > 1
 					? `License or Rights Statement #${++licenseOrRightsStatementNum}`
 					: "License or Rights Statement";
-		basicInfoCard.addLink(label, right);
+		infoCard.addLink(label, right);
 	}
-	basicInfoCard.appendTo(infoColumn);
+	infoCard.appendTo(infoColumn);
 }
 
 const manifestMetadata = manifest.getMetadata();
 if (manifestMetadata.length) {
-	const metadataCard = new MetadataCard("Metadata");
-	for (const metadatum of manifest.getMetadata()) {
+	const metadataCard = new MetadataCard("Resource Metadata");
+	for (const metadatum of manifestMetadata) {
 		metadataCard.addMetadatum(metadatum.label || "", metadatum.value || "");
 	}
 	metadataCard.appendTo(infoColumn);
@@ -127,45 +133,144 @@ const prettifyCanvasLabel = (label: string | undefined) =>
 			: label
 		: undefined;
 
+const CANVAS_ID_PARAM = "canvasId";
+const getCanvasLink = (id: string) => {
+	const searchParams = new URLSearchParams(location.search);
+	searchParams.set(CANVAS_ID_PARAM, id);
+	return "?" + searchParams.toString();
+};
+
 const canvasesCard = new ListCard("Canvases");
 const manifestCanvases = manifest.canvases;
-const canvasIds: string[] = [];
+const canvasIDs: string[] = [];
 for (const canvas of manifestCanvases) {
-	if (canvasIds.includes(canvas.id)) {
+	if (canvasIDs.includes(canvas.id)) {
 		// Prevent duplicates.
 		continue;
 	}
 
-	canvasIds.push(canvas.id);
+	canvasIDs.push(canvas.id);
 	canvasesCard.addItem(
-		prettifyCanvasLabel(canvas.getLabel()) || `Canvas #${canvasIds.length}`,
-		`#canvas=${canvas.id}`,
+		prettifyCanvasLabel(canvas.getLabel()) || `Canvas #${canvasIDs.length}`,
+		getCanvasLink(canvas.id),
 		canvas.getThumbnailURL({
-			size: { h: 48, w: 48 },
+			size: 48,
 			fit: "contain",
 		}),
 	);
 }
-canvasesCard.appendTo(sequencesColumn);
+// Note: canvasesCard is appended to the DOM later below.
 
 const manifestStructures = manifest.structure;
 for (const structure of manifestStructures) {
-	const structureCard = new ListCard(structure.getLabel() || "Structure");
+	const structureLabel = structure.getLabel();
+	const structureCard = new ListCard(
+		"Structure" + (structureLabel ? `: ${structureLabel}` : ""),
+	);
 	for (const canvas of structure.canvases) {
-		let canvasIdIndex = canvasIds.indexOf(canvas.id);
-		if (canvasIdIndex === -1) {
-			canvasIds.push(canvas.id);
-			canvasIdIndex = canvasIds.length - 1;
+		let canvasIDIndex = canvasIDs.indexOf(canvas.id);
+		if (canvasIDIndex === -1) {
+			canvasIDs.push(canvas.id);
+			canvasIDIndex = canvasIDs.length - 1;
 		}
 
 		structureCard.addItem(
-			prettifyCanvasLabel(canvas.getLabel()) || `Canvas #${canvasIdIndex + 1}`,
-			`#canvas=${canvas.id}`,
+			prettifyCanvasLabel(canvas.getLabel()) || `Canvas #${canvasIDIndex + 1}`,
+			getCanvasLink(canvas.id),
 			canvas.getThumbnailURL({
-				size: { h: 48, w: 48 },
+				size: 48,
 				fit: "contain",
 			}),
 		);
 	}
 	structureCard.appendTo(sequencesColumn);
 }
+
+canvasesCard.appendTo(sequencesColumn);
+
+const displayCanvas = (id: string) => {
+	canvasColumn.innerHTML = ""; // TODO: Make accessible
+
+	let canvas = manifest.canvases.find((canvas) => canvas.id === id);
+	if (!canvas) {
+		canvas = manifest.canvases[0];
+	}
+	if (!canvas) {
+		return;
+	}
+
+	const canvasLabel = prettifyCanvasLabel(canvas.getLabel());
+	const canvasCard = new CanvasCard(
+		"Canvas",
+		canvasLabel || "Canvas Image",
+		canvas.getImageURL({
+			size: {
+				w: canvas.width,
+				// Clamp height: 400px <= 50vh <= Full
+				h: Math.min(
+					Math.max(400, Math.ceil(window.innerHeight / 2)),
+					canvas.height,
+				),
+			},
+		}),
+		canvas.getImageURL({
+			size: "full",
+		}),
+	);
+	canvasCard.appendTo(canvasColumn);
+
+	const canvasWidth = canvas.width;
+	const canvasHeight = canvas.height;
+	if (canvasLabel || canvasWidth != null || canvasHeight != null) {
+		const infoCard = new MetadataCard("Canvas Info");
+		if (canvasLabel) {
+			infoCard.addMetadatum("Label", canvasLabel);
+		}
+		if (canvasWidth != null || canvasHeight != null) {
+			const decimalFormatter = new Intl.NumberFormat(
+				document.documentElement.lang || "en",
+			);
+			if (canvasWidth != null && canvasHeight != null) {
+				infoCard.addMetadatum(
+					"Size",
+					`${decimalFormatter.format(canvasWidth)} × ${decimalFormatter.format(
+						canvasHeight,
+					)}`,
+				);
+			} else if (canvasWidth != null) {
+				infoCard.addMetadatum("Width", decimalFormatter.format(canvasWidth));
+			} else if (canvasHeight != null) {
+				infoCard.addMetadatum("Height", decimalFormatter.format(canvasHeight));
+			}
+		}
+		infoCard.appendTo(canvasColumn);
+	}
+
+	const canvasMetadata = canvas.getMetadata();
+	if (canvasMetadata.length) {
+		const metadataCard = new MetadataCard("Canvas Metadata");
+		for (const metadatum of canvasMetadata) {
+			metadataCard.addMetadatum(metadatum.label || "", metadatum.value || "");
+		}
+		metadataCard.appendTo(canvasColumn);
+	}
+};
+
+// Display start canvas, determined by URL params or manifest, with a fallback
+// to the first one.
+const searchParams = new URLSearchParams(location.search);
+const searchParamsCanvasID = searchParams.get(CANVAS_ID_PARAM);
+if (searchParamsCanvasID && canvasIDs.includes(searchParamsCanvasID)) {
+	displayCanvas(searchParamsCanvasID);
+} else if (
+	manifest.source.start?.id &&
+	canvasIDs.includes(manifest.source.start.id)
+) {
+	displayCanvas(manifest.source.start.id);
+} else if (canvasIDs[0]) {
+	displayCanvas(canvasIDs[0]);
+}
+
+// Disable loading spinner and signal that content has finished loading.
+mainGrid.ariaBusy = "false";
+loadingSpinner.hidden = true;
