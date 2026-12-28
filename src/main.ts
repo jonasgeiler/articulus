@@ -1,6 +1,6 @@
 import "beercss";
 import "./styles/custom.css";
-import type { CozyCanvas } from "cozy-iiif";
+import type { CozyCanvas, GetImageURLOpts } from "cozy-iiif";
 import { CanvasCard, ListCard, MetadataCard } from "./lib/components.ts";
 import {
 	canvasColumn,
@@ -126,13 +126,38 @@ for (const provider of manifestProviders) {
 }
 
 /** Pretty-print canvas labels like "page4" as "Page 4" */
-const prettifyCanvasLabel = (label: string | undefined) =>
-	label
-		? label.toLowerCase().startsWith("page") &&
-			!Number.isNaN(label.substring(4))
-			? `Page ${label.substring(4)}`
-			: label
-		: undefined;
+const prettifyCanvasLabel = (label: string | undefined) => {
+	if (!label) {
+		return undefined;
+	}
+
+	const normalizedLabel = label.toLowerCase();
+
+	// Print labels like "page4" as "Page 4".
+	if (label.length >= 5 && normalizedLabel.startsWith("page")) {
+		const pageNumber = label.substring(4);
+		if (!Number.isNaN(pageNumber)) {
+			return `Page ${pageNumber}`;
+		}
+	}
+
+	// Print labels like "[4]r" as "Folio 4r".
+	if (
+		label.length >= 4 &&
+		normalizedLabel[0] === "[" &&
+		normalizedLabel.at(-2) === "]"
+	) {
+		const side = label.at(-1);
+		if (side === "r" || side === "v") {
+			const folioNumber = label.slice(1, -2);
+			if (!Number.isNaN(folioNumber)) {
+				return `Folio ${folioNumber}${side}`;
+			}
+		}
+	}
+
+	return label;
+};
 
 const CANVAS_ID_PARAM = "canvasId";
 const getCanvasLink = (id: string) => {
@@ -210,22 +235,25 @@ const displayCanvas = (canvasID?: string) => {
 	canvasColumn.innerHTML = ""; // TODO: Make accessible
 
 	const canvasLabel = prettifyCanvasLabel(canvas.getLabel());
+	const canvasImageOpts: GetImageURLOpts = {
+		size: {
+			w: canvas.width,
+			// Clamp height: 400px <= 50vh <= Full
+			h: Math.min(
+				Math.max(400, Math.ceil(window.innerHeight / 2)),
+				canvas.height,
+			),
+		},
+	};
+	const fullImageOpts: GetImageURLOpts = {
+		size: "full",
+	};
 	const canvasCard = new CanvasCard(
 		"Canvas",
 		canvasLabel || "Canvas Image",
-		canvas.getImageURL({
-			size: {
-				w: canvas.width,
-				// Clamp height: 400px <= 50vh <= Full
-				h: Math.min(
-					Math.max(400, Math.ceil(window.innerHeight / 2)),
-					canvas.height,
-				),
-			},
-		}),
-		canvas.getImageURL({
-			size: "full",
-		}),
+		canvas.getImageURL(canvasImageOpts) ||
+			canvas.getThumbnailURL(canvasImageOpts),
+		canvas.getImageURL(fullImageOpts) || canvas.getThumbnailURL(fullImageOpts),
 	);
 	canvasCard.appendTo(canvasColumn);
 
