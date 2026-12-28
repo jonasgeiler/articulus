@@ -1,12 +1,15 @@
 import "beercss";
 import "./styles/custom.css";
 import { parse as parseSchema } from "valibot";
-import { MetadataCard, Spacer } from "./lib/components.ts";
-import { dataColumn } from "./lib/elements.ts";
+import { MetadataCard } from "./lib/components.ts";
+import { infoColumn } from "./lib/elements.ts";
 import { manifestUrl } from "./lib/manifest-url.ts";
 import { ManifestSchema } from "./lib/schemas.ts";
 import { displayError } from "./utils/error.ts";
-import { stringifyLanguageProperty } from "./utils/language.ts";
+import {
+	isLanguageProperty,
+	stringifyLanguageProperty,
+} from "./utils/language.ts";
 
 const manifest = await fetch(manifestUrl)
 	.then((response) => response.json())
@@ -32,7 +35,7 @@ if (manifest.label || manifest.description) {
 			stringifyLanguageProperty(manifest.description),
 		);
 	}
-	resourceCard.appendTo(dataColumn);
+	resourceCard.appendTo(infoColumn);
 }
 
 if (manifest.metadata?.length) {
@@ -43,7 +46,37 @@ if (manifest.metadata?.length) {
 			stringifyLanguageProperty(data.value),
 		);
 	}
-	metadataCard.appendTo(dataColumn);
+	metadataCard.appendTo(infoColumn);
+}
+
+if (manifest.attribution || manifest.license || manifest.logo) {
+	const legalCard = new MetadataCard("Legal");
+	if (manifest.attribution) {
+		for (const attribution of Array.isArray(manifest.attribution) &&
+		!isLanguageProperty(manifest.attribution)
+			? manifest.attribution
+			: [manifest.attribution]) {
+			legalCard.addMetadata(
+				"Attribution",
+				stringifyLanguageProperty(attribution),
+			);
+		}
+	}
+	if (manifest.license) {
+		for (const attribution of Array.isArray(manifest.license)
+			? manifest.license
+			: [manifest.license]) {
+			legalCard.addLink("License", attribution);
+		}
+	}
+	if (manifest.logo) {
+		for (const logo of Array.isArray(manifest.logo)
+			? manifest.logo
+			: [manifest.logo]) {
+			legalCard.addImage("Logo", logo);
+		}
+	}
+	legalCard.appendTo(infoColumn);
 }
 
 if (manifest.seeAlso) {
@@ -65,8 +98,5 @@ if (manifest.seeAlso) {
 
 		linksCard.addLink(seeAlsoLabel, seeAlsoLink);
 	}
-	linksCard.appendTo(dataColumn);
+	linksCard.appendTo(infoColumn);
 }
-
-const dataSpacer = new Spacer("large");
-dataSpacer.appendTo(dataColumn);

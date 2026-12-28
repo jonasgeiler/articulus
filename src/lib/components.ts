@@ -1,18 +1,5 @@
 import { setHTML } from "../utils/sanitize.ts";
 
-export class Spacer {
-	readonly #spaceEl: HTMLDivElement;
-
-	constructor(size: "small" | "medium" | "large") {
-		this.#spaceEl = document.createElement("div");
-		this.#spaceEl.classList.add(`${size}-space`);
-	}
-
-	public appendTo(parentEl: HTMLElement) {
-		parentEl.appendChild(this.#spaceEl);
-	}
-}
-
 export class Card {
 	protected readonly cardContainerEl: HTMLElement;
 	protected readonly cardEl: HTMLDetailsElement;
@@ -58,7 +45,7 @@ export class MetadataCard extends Card {
 		this.#metadataEl.appendChild(valueEl);
 	}
 
-	public addLink(label: string, link: string) {
+	public addLink(label: string, href: string) {
 		const labelEl = document.createElement("dt");
 		labelEl.classList.add("medium-text", "bold", "tertiary-text");
 		setHTML(labelEl, label);
@@ -69,10 +56,27 @@ export class MetadataCard extends Card {
 
 		const linkEl = document.createElement("a");
 		linkEl.classList.add("link");
-		linkEl.href = link;
-		setHTML(linkEl, link);
+		linkEl.href = href;
+		setHTML(linkEl, href);
 		linkContainerEl.appendChild(linkEl);
 
 		this.#metadataEl.appendChild(linkContainerEl);
+	}
+
+	public addImage(label: string, src: string) {
+		const labelEl = document.createElement("dt");
+		labelEl.classList.add("medium-text", "bold", "tertiary-text");
+		setHTML(labelEl, label);
+		this.#metadataEl.appendChild(labelEl);
+
+		const imageContainerEl = document.createElement("dd");
+
+		const imageEl = document.createElement("img");
+		imageEl.classList.add("small-width", "small-height");
+		imageEl.src = src;
+		imageEl.alt = label;
+		imageContainerEl.appendChild(imageEl);
+
+		this.#metadataEl.appendChild(imageContainerEl);
 	}
 }

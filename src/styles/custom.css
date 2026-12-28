@@ -36,6 +36,10 @@ main.row {
 	align-items: normal;
 }
 
+.column {
+	margin-bottom: 4rem;
+}
+
 #canvasContainer {
 	white-space: nowrap;
 	overflow: auto;

@@ -10,6 +10,16 @@ const languagePreferences = [
 	...navigator.languages,
 ];
 
+export function isLanguageProperty(input: LanguageProperty) {
+	if (typeof input === "string") {
+		return false;
+	}
+	if (Array.isArray(input)) {
+		return input.some((i) => typeof i !== "string" && i["@language"]);
+	}
+	return !!input["@language"];
+}
+
 export function stringifyLanguageProperty(input: LanguageProperty): string {
 	const values = normalizeValues(input);
 	if (values.length === 0) {
