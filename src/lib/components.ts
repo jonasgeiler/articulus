@@ -45,7 +45,7 @@ export class MetadataCard extends Card {
 		this.#metadataEl.appendChild(valueEl);
 	}
 
-	public addLink(label: string, href: string) {
+	public addLink(label: string, href: string, linkText?: string) {
 		const labelEl = document.createElement("dt");
 		labelEl.classList.add("medium-text", "bold", "tertiary-text", "linkify");
 		setHTML(labelEl, label);
@@ -57,7 +57,7 @@ export class MetadataCard extends Card {
 		const linkEl = document.createElement("a");
 		linkEl.classList.add("link");
 		linkEl.href = href;
-		setHTML(linkEl, href);
+		setHTML(linkEl, linkText || href);
 		linkContainerEl.appendChild(linkEl);
 
 		this.#metadataEl.appendChild(linkContainerEl);

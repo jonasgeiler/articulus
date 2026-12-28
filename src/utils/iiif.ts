@@ -1,4 +1,8 @@
-import type { MetadataItem, ResourceProvider } from "@iiif/presentation-3";
+import type {
+	InternationalString,
+	MetadataItem,
+	ResourceProvider,
+} from "@iiif/presentation-3";
 import { getStringValue, parseImageResource } from "cozy-iiif/core";
 
 type RequiredStatement = MetadataItem | null | undefined;
@@ -40,7 +44,22 @@ export function getProviders(resource: ResourceWithProvider, locale = "en") {
 		return [];
 	}
 	return providers.map((provider) => ({
-		label: getStringValue(provider.label, locale) || "",
+		label: getStringValue(provider.label, locale) || undefined,
+		homepages:
+			provider.homepage
+				?.map((homepage) =>
+					homepage.type === "Text"
+						? {
+								label:
+									getStringValue(
+										(homepage as unknown as { label: InternationalString })
+											.label,
+									) || "",
+								url: homepage.id,
+							}
+						: undefined,
+				)
+				.filter((homepage) => !!homepage) ?? [],
 		logos:
 			provider.logo
 				?.map((logo) =>

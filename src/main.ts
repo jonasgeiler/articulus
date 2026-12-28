@@ -61,7 +61,8 @@ if (
 	manifestLabel ||
 	manifestSummary ||
 	manifestRequiredStatement ||
-	manifestRights.length
+	manifestRights.length ||
+	manifest.source.navDate
 ) {
 	const infoCard = new MetadataCard("Resource Info");
 	if (manifestLabel) {
@@ -94,6 +95,9 @@ if (
 					: "License or Rights Statement";
 		infoCard.addLink(label, right);
 	}
+	if (manifest.source.navDate) {
+		infoCard.addMetadatum("Navigation Date", manifest.source.navDate);
+	}
 	infoCard.appendTo(infoColumn);
 }
 
@@ -110,10 +114,25 @@ const manifestProviders = getProviders(manifest.source);
 let providerNum = 0;
 for (const provider of manifestProviders) {
 	const providerCard = new MetadataCard(
-		provider.label || manifestProviders.length > 1
+		manifestProviders.length > 1
 			? `Resource Provider #${++providerNum}`
 			: "Resource Provider",
 	);
+	if (provider.label) {
+		providerCard.addMetadatum("Label", provider.label);
+	}
+	let homepageNum = 0;
+	for (const homepage of provider.homepages) {
+		if (homepage.url) {
+			providerCard.addLink(
+				provider.homepages.length > 1
+					? `Homepage #${++homepageNum}`
+					: "Homepage",
+				homepage.url,
+				homepage.label,
+			);
+		}
+	}
 	let logoNum = 0;
 	for (const logo of provider.logos) {
 		providerCard.addImage(
@@ -121,7 +140,6 @@ for (const provider of manifestProviders) {
 			logo.getImageURL(),
 		);
 	}
-	// TODO: Render homepage
 	providerCard.appendTo(infoColumn);
 }
 

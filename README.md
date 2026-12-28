@@ -5,7 +5,7 @@
 
 > [!NOTE]  
 > This is not a fully fledged IIIF viewer, it is more of a tool to print all
-> data of a manifest. However it can still be used as a viewer, implementing
+> data of a manifest. However, it can still be used as a viewer, implementing
 > most basic features of one.
 
 This is a rewrite of [onb-api-iiif-viewer], which was focused only on the
