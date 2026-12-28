@@ -33,9 +33,9 @@ export class MetadataCard extends Card {
 		this.cardEl.appendChild(this.#metadataEl);
 	}
 
-	public addMetadata(label: string, value: string) {
+	public addMetadatum(label: string, value: string) {
 		const labelEl = document.createElement("dt");
-		labelEl.classList.add("medium-text", "bold", "tertiary-text");
+		labelEl.classList.add("medium-text", "bold", "tertiary-text", "linkify");
 		setHTML(labelEl, label);
 		this.#metadataEl.appendChild(labelEl);
 
@@ -47,7 +47,7 @@ export class MetadataCard extends Card {
 
 	public addLink(label: string, href: string) {
 		const labelEl = document.createElement("dt");
-		labelEl.classList.add("medium-text", "bold", "tertiary-text");
+		labelEl.classList.add("medium-text", "bold", "tertiary-text", "linkify");
 		setHTML(labelEl, label);
 		this.#metadataEl.appendChild(labelEl);
 
@@ -65,7 +65,7 @@ export class MetadataCard extends Card {
 
 	public addImage(label: string, src: string) {
 		const labelEl = document.createElement("dt");
-		labelEl.classList.add("medium-text", "bold", "tertiary-text");
+		labelEl.classList.add("medium-text", "bold", "tertiary-text", "linkify");
 		setHTML(labelEl, label);
 		this.#metadataEl.appendChild(labelEl);
 
@@ -73,10 +73,52 @@ export class MetadataCard extends Card {
 
 		const imageEl = document.createElement("img");
 		imageEl.classList.add("small-width", "small-height");
+		imageEl.loading = "lazy";
 		imageEl.src = src;
 		imageEl.alt = label;
 		imageContainerEl.appendChild(imageEl);
 
 		this.#metadataEl.appendChild(imageContainerEl);
+	}
+}
+
+export class ListCard extends Card {
+	readonly #listElement: HTMLDListElement;
+
+	constructor(title: string) {
+		super(title);
+		this.#listElement = document.createElement("ul");
+		this.#listElement.classList.add("list", "border", "no-margin");
+		this.cardEl.appendChild(this.#listElement);
+	}
+
+	public addItem(label: string, href?: string, thumbnailSrc?: string) {
+		const itemEl = document.createElement("li");
+		itemEl.classList.add("padding");
+
+		if (thumbnailSrc) {
+			const thumbnailEl = document.createElement("img");
+			thumbnailEl.classList.add("medium", "fit-contain");
+			thumbnailEl.loading = "lazy";
+			thumbnailEl.src = thumbnailSrc;
+			thumbnailEl.alt = label;
+			itemEl.appendChild(thumbnailEl);
+		}
+
+		const textContainerEl = document.createElement("div");
+		textContainerEl.classList.add("max");
+		if (href) {
+			const linkEl = document.createElement("a");
+			linkEl.href = href;
+			setHTML(linkEl, label);
+			textContainerEl.appendChild(linkEl);
+		} else {
+			const plainEl = document.createElement("div");
+			setHTML(plainEl, label);
+			textContainerEl.appendChild(plainEl);
+		}
+		itemEl.appendChild(textContainerEl);
+
+		this.#listElement.appendChild(itemEl);
 	}
 }

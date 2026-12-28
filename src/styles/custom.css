@@ -91,6 +91,9 @@ main.row {
 .cursor-pointer {
 	cursor: pointer;
 }
+.fit-contain {
+	object-fit: contain !important;
+}
 
 dt {
 	margin-top: 0.5rem;

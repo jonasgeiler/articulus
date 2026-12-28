@@ -170,8 +170,11 @@ importers:
         specifier: ^0.3.0
         version: 0.3.0
       beercss:
-        specifier: ^5.0.3
-        version: 5.0.3
+        specifier: ^5.0.4
+        version: 5.0.4
+      cozy-iiif:
+        specifier: ^1.0.2
+        version: 1.0.2
       valibot:
         specifier: ^1.4.2
         version: 1.4.2(typescript@6.0.3)
@@ -179,6 +182,9 @@ importers:
       '@biomejs/biome':
         specifier: ^2.6.10
         version: 2.6.10
+      '@iiif/presentation-3':
+        specifier: ^2.2.4
+        version: 2.2.4
       node:
         specifier: runtime:26.12.0
         version: runtime:26.12.0
@@ -263,6 +269,14 @@ packages:
     engines: {node: '>=14.21.3'}
     cpu: [x64]
     os: [win32]
+
+  '@iiif/parser@4.0.7':
+    resolution: {integrity: sha512-VbRsAsgMyai67vTl4RnatrErTczEaT+EqnZMZ0vWq72+CvTF17tzdzkx7jnePw7nikND7Z1qgG5dZuwbSYNtzA==}
+    engines: {node: '>=22'}
+    hasBin: true
+
+  '@iiif/presentation-3@2.2.4':
+    resolution: {integrity: sha512-rlfLPc67NrlP4MF4neLyTBEqYcDI8Hw60sPcehGmYCobrPr9FooyOWjE0iwK2pX6ROuiMwYjN5tjb4k7eqQZww==}
 
   '@material/material-color-utilities@0.3.0':
     resolution: {integrity: sha512-ztmtTd6xwnuh2/xu+Vb01btgV8SQWYCaK56CkRK8gEkWe5TuDyBcYJ0wgkMRn+2VcE9KUmhvkz+N9GHrqw/C0g==}
@@ -363,8 +377,14 @@ packages:
   '@rolldown/pluginutils@1.0.1':
     resolution: {integrity: sha512-2j9bGt5Jh8hj+vPtgzPtl72j0yRxHAyumoo6TNfAjsLB04UtpSvPbPcDcBMxz7n+9CYB0c1GxQFxYRg2jimqGw==}
 
-  beercss@5.0.3:
-    resolution: {integrity: sha512-d451Q/em0v+QJdymVPs9RP7tKwJbZiyv8TfvSeNT4ikbz65DJZu/rCwQllA5BHdQyn3g0yMW+QPQSQa2JYAz2A==}
+  '@types/geojson@7946.0.16':
+    resolution: {integrity: sha512-6C8nqWur3j98U6+lXDfTUWIfgvZU+EumvpHKcYjujKH7woYyLj2sUmff0tRhrqM7BohUw7Pz3ZB1jj2gW9Fvmg==}
+
+  beercss@5.0.4:
+    resolution: {integrity: sha512-Fjh+l4f3HlqukGlE4WmEHQRcsDjLE9G/uhWobwxXm/8J/mTOT9N1SiYXgnmZDErMniiqhtxA3qP5ob5zEI1zjg==}
+
+  cozy-iiif@1.0.2:
+    resolution: {integrity: sha512-in8uYWdjmahkDkYVmUEzi2I1X6TMj5sVAPKCrxfRrMsQsFj+dFr1lqGVTwgYy66HhKGPIpilBdHMbMs1zuWTXQ==}
 
   detect-libc@2.1.2:
     resolution: {integrity: sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==}
@@ -458,8 +478,8 @@ packages:
     resolution: {integrity: sha512-WkUDrojuJs0xkgGf2udWxa3yGBRxPtxUkB79i6aCZLRgc7PM8fZe9TosfPDcvEpQZbuFASnHYmRLBLUbmLOIIA==}
     engines: {node: '>= 12.0.0'}
 
-  material-dynamic-colors@1.1.4:
-    resolution: {integrity: sha512-0HnLNoxDC/+pCTfhOgvSeqQKXO8n6PLO1D3IwtYr0Gg2SR2pGxft5nNngajVvtEADzXtxWvinmTdig+lUJqkxg==}
+  material-dynamic-colors@1.2.0:
+    resolution: {integrity: sha512-mqPZqpuEGIzZ7/tMVjEnTrpwa6IbHDo46+2pM20boLnZNDkvbsz3S6t1cKHRSwRsK8dUEBElS39RmXwBPfgRwg==}
     hasBin: true
 
   nanoid@3.3.17:
@@ -599,6 +619,10 @@ packages:
     version: 26.12.0
     hasBin: true
 
+  p-throttle@8.1.1:
+    resolution: {integrity: sha512-xxWFBUyvbrQ10XC3VAr0SoXoOCKXqCX/yvbFIkBE98upphHFwjIKR6AId13ZH3jngFfF6yK43QTOtrngYAmFMA==}
+    engines: {node: '>=20'}
+
   picocolors@1.1.1:
     resolution: {integrity: sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==}
 
@@ -626,6 +650,10 @@ packages:
   typescript@6.0.3:
     resolution: {integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==}
     engines: {node: '>=14.17'}
+    hasBin: true
+
+  uuid@14.0.3:
+    resolution: {integrity: sha512-Sc5u1VVln93y1Xnz4R+CunOZc7R9LUcTmhj7Rc7Eg3HVcf7rVn2FOoa812fe0W8p3jD7xeoGSYbfqCGGH2B6xw==}
     hasBin: true
 
   valibot@1.4.2:
@@ -726,6 +754,12 @@ snapshots:
   '@biomejs/cli-win32-x64@2.6.10':
     optional: true
 
+  '@iiif/parser@4.0.7': {}
+
+  '@iiif/presentation-3@2.2.4':
+    dependencies:
+      '@types/geojson': 7946.0.16
+
   '@material/material-color-utilities@0.3.0': {}
 
   '@oxc-project/types@0.143.0': {}
@@ -774,9 +808,18 @@ snapshots:
 
   '@rolldown/pluginutils@1.0.1': {}
 
-  beercss@5.0.3:
+  '@types/geojson@7946.0.16': {}
+
+  beercss@5.0.4:
     dependencies:
-      material-dynamic-colors: 1.1.4
+      material-dynamic-colors: 1.2.0
+
+  cozy-iiif@1.0.2:
+    dependencies:
+      '@iiif/parser': 4.0.7
+      '@iiif/presentation-3': 2.2.4
+      p-throttle: 8.1.1
+      uuid: 14.0.3
 
   detect-libc@2.1.2: {}
 
@@ -836,13 +879,15 @@ snapshots:
       lightningcss-win32-arm64-msvc: 1.33.0
       lightningcss-win32-x64-msvc: 1.33.0
 
-  material-dynamic-colors@1.1.4:
+  material-dynamic-colors@1.2.0:
     dependencies:
       '@material/material-color-utilities': 0.3.0
 
   nanoid@3.3.17: {}
 
   node@runtime:26.12.0: {}
+
+  p-throttle@8.1.1: {}
 
   picocolors@1.1.1: {}
 
@@ -882,6 +927,8 @@ snapshots:
       picomatch: 4.0.5
 
   typescript@6.0.3: {}
+
+  uuid@14.0.3: {}
 
   valibot@1.4.2(typescript@6.0.3):
     optionalDependencies:
