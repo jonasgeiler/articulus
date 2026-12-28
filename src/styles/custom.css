@@ -91,3 +91,17 @@ dd {
 dd + dt {
 	margin-top: 1rem;
 }
+
+.chip.marker {
+	--_size: 1.5rem;
+	--_padding: 0.5rem;
+	margin-top: 0.5rem;
+}
+.chip.marker:not(:last-child) {
+	margin-right: 0.25rem;
+}
+.chip.marker:is(:focus-visible, :hover)::after {
+	background: none !important;
+	opacity: 1 !important;
+	transition: none !important;
+}

@@ -1,5 +1,6 @@
 import "beercss";
 import "./styles/custom.css";
+import type { CozyCanvas } from "cozy-iiif";
 import { CanvasCard, ListCard, MetadataCard } from "./lib/components.ts";
 import {
 	canvasColumn,
@@ -140,6 +141,19 @@ const getCanvasLink = (id: string) => {
 	return "?" + searchParams.toString();
 };
 
+const canvasMarkers: Record<string, string[]> = {};
+for (const structure of manifest.structure) {
+	const structureLabel = structure.getLabel();
+	if (!structureLabel) {
+		continue;
+	}
+
+	for (const canvas of structure.canvases) {
+		canvasMarkers[canvas.id] ||= [];
+		canvasMarkers[canvas.id]?.push(structureLabel);
+	}
+}
+
 const canvasesCard = new ListCard("Canvases");
 const manifestCanvases = manifest.canvases;
 const canvasIDs: string[] = [];
@@ -150,54 +164,50 @@ for (const canvas of manifestCanvases) {
 	}
 
 	canvasIDs.push(canvas.id);
+	// TODO: Add onclick handler which changes canvas without reload.
+	//   Should clear canvas column and mark as busy, display new canvas and mark as loaded, and push URL to history
 	canvasesCard.addItem(
 		prettifyCanvasLabel(canvas.getLabel()) || `Canvas #${canvasIDs.length}`,
 		getCanvasLink(canvas.id),
 		canvas.getThumbnailURL({
-			size: 48,
+			size: 56,
 			fit: "contain",
 		}),
+		canvasMarkers[canvas.id],
 	);
 }
-// Note: canvasesCard is appended to the DOM later below.
-
-const manifestStructures = manifest.structure;
-for (const structure of manifestStructures) {
-	const structureLabel = structure.getLabel();
-	const structureCard = new ListCard(
-		"Structure" + (structureLabel ? `: ${structureLabel}` : ""),
-	);
-	for (const canvas of structure.canvases) {
-		let canvasIDIndex = canvasIDs.indexOf(canvas.id);
-		if (canvasIDIndex === -1) {
-			canvasIDs.push(canvas.id);
-			canvasIDIndex = canvasIDs.length - 1;
-		}
-
-		structureCard.addItem(
-			prettifyCanvasLabel(canvas.getLabel()) || `Canvas #${canvasIDIndex + 1}`,
-			getCanvasLink(canvas.id),
-			canvas.getThumbnailURL({
-				size: 48,
-				fit: "contain",
-			}),
-		);
-	}
-	structureCard.appendTo(sequencesColumn);
-}
-
 canvasesCard.appendTo(sequencesColumn);
 
-const displayCanvas = (id: string) => {
-	canvasColumn.innerHTML = ""; // TODO: Make accessible
-
-	let canvas = manifest.canvases.find((canvas) => canvas.id === id);
+const displayCanvas = (canvasID?: string) => {
+	// Determine canvas data to render.
+	if (manifest.canvases.length === 0) {
+		return;
+	}
+	let canvas: CozyCanvas | undefined;
+	if (canvasID) {
+		canvas = manifest.canvases.find((canvas) => canvas.id === canvasID);
+	}
 	if (!canvas) {
+		const searchParams = new URLSearchParams(location.search);
+		const searchParamsCanvasID = searchParams.get(CANVAS_ID_PARAM);
+		if (searchParamsCanvasID) {
+			canvas = manifest.canvases.find(
+				(canvas) => canvas.id === searchParamsCanvasID,
+			);
+		}
+	}
+	if (!canvas && manifest.source.start?.id) {
+		const startCanvasID = manifest.source.start.id;
+		canvas = manifest.canvases.find((canvas) => canvas.id === startCanvasID);
+	}
+	if (!canvas && manifest.canvases[0]) {
 		canvas = manifest.canvases[0];
 	}
 	if (!canvas) {
 		return;
 	}
+
+	canvasColumn.innerHTML = ""; // TODO: Make accessible
 
 	const canvasLabel = prettifyCanvasLabel(canvas.getLabel());
 	const canvasCard = new CanvasCard(
@@ -243,6 +253,13 @@ const displayCanvas = (id: string) => {
 				infoCard.addMetadatum("Height", decimalFormatter.format(canvasHeight));
 			}
 		}
+		const markers = canvasMarkers[canvas.id];
+		if (markers) {
+			infoCard.addMetadatum(
+				"In Structure" + (markers.length > 1 ? "s" : ""),
+				markers.join(", "),
+			);
+		}
 		infoCard.appendTo(canvasColumn);
 	}
 
@@ -256,20 +273,7 @@ const displayCanvas = (id: string) => {
 	}
 };
 
-// Display start canvas, determined by URL params or manifest, with a fallback
-// to the first one.
-const searchParams = new URLSearchParams(location.search);
-const searchParamsCanvasID = searchParams.get(CANVAS_ID_PARAM);
-if (searchParamsCanvasID && canvasIDs.includes(searchParamsCanvasID)) {
-	displayCanvas(searchParamsCanvasID);
-} else if (
-	manifest.source.start?.id &&
-	canvasIDs.includes(manifest.source.start.id)
-) {
-	displayCanvas(manifest.source.start.id);
-} else if (canvasIDs[0]) {
-	displayCanvas(canvasIDs[0]);
-}
+displayCanvas();
 
 // Disable loading spinner and signal that content has finished loading.
 mainGrid.ariaBusy = "false";

@@ -92,13 +92,23 @@ export class ListCard extends Card {
 		this.cardEl.appendChild(this.#listEl);
 	}
 
-	public addItem(label: string, href?: string, thumbnailSrc?: string) {
-		const itemEl = document.createElement("li");
-		itemEl.classList.add("padding");
+	public addItem(
+		label: string,
+		href?: string,
+		thumbnailSrc?: string,
+		markers?: string[],
+	) {
+		const itemContainerEl = document.createElement("li");
+		const itemEl = document.createElement(href ? "a" : "span");
+		itemEl.classList.add("medium-padding");
+		if (href && "href" in itemEl) {
+			itemEl.href = href;
+			itemEl.target = "_self";
+		}
 
 		if (thumbnailSrc) {
 			const thumbnailEl = document.createElement("img");
-			thumbnailEl.classList.add("medium", "fit-contain");
+			thumbnailEl.classList.add("large", "fit-contain");
 			thumbnailEl.loading = "lazy";
 			thumbnailEl.src = thumbnailSrc;
 			thumbnailEl.alt = label;
@@ -107,19 +117,21 @@ export class ListCard extends Card {
 
 		const textContainerEl = document.createElement("div");
 		textContainerEl.classList.add("max");
-		if (href) {
-			const linkEl = document.createElement("a");
-			linkEl.href = href;
-			setHTML(linkEl, label);
-			textContainerEl.appendChild(linkEl);
-		} else {
-			const plainEl = document.createElement("div");
-			setHTML(plainEl, label);
-			textContainerEl.appendChild(plainEl);
+		const labelEl = document.createElement("div");
+		setHTML(labelEl, label);
+		textContainerEl.appendChild(labelEl);
+		if (markers) {
+			for (const marker of markers) {
+				const markerEl = document.createElement("span");
+				markerEl.classList.add("chip", "marker");
+				setHTML(markerEl, marker);
+				textContainerEl.appendChild(markerEl);
+			}
 		}
 		itemEl.appendChild(textContainerEl);
 
-		this.#listEl.appendChild(itemEl);
+		itemContainerEl.appendChild(itemEl);
+		this.#listEl.appendChild(itemContainerEl);
 	}
 }
 
